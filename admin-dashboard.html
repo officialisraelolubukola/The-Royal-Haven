@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Executive Admin Dashboard | The Royal Haven Luxury Hotel</title>
+  <meta name="description" content="Internal executive hospitality dashboard for The Royal Haven Hotel &amp; Residences.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body id="admin-dashboard-view">
+
+  <!-- Executive Header -->
+  <header class="admin-dash-header">
+    <div class="container admin-dash-header-inner">
+      <div style="display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;">
+        <a href="index.html" class="brand-logo">
+          <span class="logo-main" style="font-size: 1.35rem;">THE ROYAL HAVEN</span>
+          <span class="logo-sub">Executive Console</span>
+        </a>
+        <div class="status-pill-live">
+          <span class="status-dot"></span>
+          <span>Live Operations Demo</span>
+        </div>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+        <div style="text-align: right;">
+          <div id="dash-admin-name" style="font-weight: 600; font-size: 0.9rem; color: var(--color-ivory);">Sir Edward Sterling</div>
+          <div id="dash-admin-title" style="font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-gold-light);">General Manager</div>
+        </div>
+        <a href="index.html" class="btn btn-outline-gold btn-sm">Public Site</a>
+        <button type="button" id="dash-signout-btn" class="btn btn-primary btn-sm">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dashboard Content -->
+  <main class="section-sm bg-ivory" style="min-height: calc(100vh - 86px);">
+    <div class="container">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2.2rem; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <span class="subheading">Property Overview</span>
+          <h1 style="font-size: clamp(1.9rem, 3vw, 2.6rem);">Executive Sanctuary Operations</h1>
+        </div>
+        <span class="badge-demo">Frontend Portfolio Demonstration</span>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="admin-kpi-grid">
+        <div class="admin-kpi-card">
+          <div class="admin-kpi-label">Suite Occupancy Rate</div>
+          <div class="admin-kpi-value">89.8%</div>
+          <p style="font-size: 0.78rem; color: var(--color-success); margin-top: 0.4rem;">+4.2% vs. prior month</p>
+        </div>
+
+        <div class="admin-kpi-card">
+          <div class="admin-kpi-label">Arrivals Scheduled Today</div>
+          <div class="admin-kpi-value">14 VIPs</div>
+          <p style="font-size: 0.78rem; color: var(--color-charcoal-muted); margin-top: 0.4rem;">3 Chauffeur dispatches active</p>
+        </div>
+
+        <div class="admin-kpi-card">
+          <div class="admin-kpi-label">Projected Daily Revenue</div>
+          <div class="admin-kpi-value">₦24.8M</div>
+          <p style="font-size: 0.78rem; color: var(--color-gold-dark); margin-top: 0.4rem;">Rooms, Pavilion &amp; Spa</p>
+        </div>
+
+        <div class="admin-kpi-card">
+          <div class="admin-kpi-label">Guest Satisfaction</div>
+          <div class="admin-kpi-value">4.97 / 5</div>
+          <p style="font-size: 0.78rem; color: var(--color-charcoal-muted); margin-top: 0.4rem;">Clefs d'Or audited index</p>
+        </div>
+      </div>
+
+      <!-- Recent Reservations Table -->
+      <div class="admin-table-card" style="margin-bottom: 2.5rem;">
+        <div class="admin-table-header">
+          <div>
+            <h3 style="font-size: 1.45rem; margin-bottom: 0.15rem;">Recent VIP Reservations</h3>
+            <p style="font-size: 0.82rem; margin: 0;">Sample demonstration bookings across signature suites.</p>
+          </div>
+          <a href="booking.html" class="btn btn-outline-forest btn-sm">New Demo Booking</a>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th>Lead Guest</th>
+                <th>Suite Selection</th>
+                <th>Check-In</th>
+                <th>Nights</th>
+                <th>Total Estimate</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>TRH-2026-84K2P</code></td>
+                <td><strong>Lord Alistair Sterling</strong></td>
+                <td>Presidential Suite</td>
+                <td>2026-12-06</td>
+                <td>4 Nights</td>
+                <td><strong>₦9,900,000</strong></td>
+                <td><span class="status-tag confirmed">Confirmed VIP</span></td>
+              </tr>
+              <tr>
+                <td><code>TRH-2026-51M9Q</code></td>
+                <td><strong>Dr. Babatunde Adeleke</strong></td>
+                <td>Executive Suite</td>
+                <td>2026-12-05</td>
+                <td>2 Nights</td>
+                <td><strong>₦1,687,500</strong></td>
+                <td><span class="status-tag occupied">Checked In</span></td>
+              </tr>
+              <tr>
+                <td><code>TRH-2026-93R7W</code></td>
+                <td><strong>Elena &amp; Marc Vance</strong></td>
+                <td>Honeymoon Suite</td>
+                <td>2026-12-08</td>
+                <td>5 Nights</td>
+                <td><strong>₦4,781,250</strong></td>
+                <td><span class="status-tag confirmed">Confirmed VIP</span></td>
+              </tr>
+              <tr>
+                <td><code>TRH-2026-29D4L</code></td>
+                <td><strong>Chief Folake Alakija</strong></td>
+                <td>Royal Penthouse</td>
+                <td>2026-12-10</td>
+                <td>3 Nights</td>
+                <td><strong>₦11,812,500</strong></td>
+                <td><span class="status-tag confirmed">Confirmed VIP</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Suite Inventory Table -->
+      <div class="admin-table-card">
+        <div class="admin-table-header">
+          <div>
+            <h3 style="font-size: 1.45rem; margin-bottom: 0.15rem;">Suite &amp; Residence Inventory</h3>
+            <p style="font-size: 0.82rem; margin: 0;">Live catalog synchronized with room specifications.</p>
+          </div>
+          <a href="rooms.html" class="btn btn-secondary btn-sm">Open Public Catalogue</a>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Suite Name</th>
+                <th>Collection</th>
+                <th>Floor</th>
+                <th>Capacity</th>
+                <th>Nightly Rate</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="dash-suites-tbody">
+              <!-- Populated via js/admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="js/rooms.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
