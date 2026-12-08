@@ -1,0 +1,1163 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Executive Admin Console | The Royal Haven Hotel &amp; Residences</title>
+  <meta name="description" content="Executive hospitality operations console for The Royal Haven: reservations, suite pricing, dining tables, concierge inbox, and occupancy analytics.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="favicon.svg">
+  <meta name="theme-color" content="#173B32">
+
+  <!-- Master & Admin Stylesheets -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div class="admin-sidebar-overlay" id="admin-sidebar-overlay"></div>
+
+  <div class="admin-shell">
+
+    <!-- Left Executive Sidebar -->
+    <aside class="admin-sidebar" id="admin-sidebar" aria-label="Admin Navigation">
+      <div class="admin-sidebar-top">
+        <div class="admin-brand-box">
+          <a href="index.html" class="brand-logo" aria-label="The Royal Haven Public Homepage">
+            <span class="logo-main">THE ROYAL HAVEN</span>
+            <span class="logo-sub">Executive Operations</span>
+          </a>
+          <div class="admin-role-pill">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Concierge &amp; GM Console
+          </div>
+        </div>
+
+        <div class="admin-nav-group-label">Operations</div>
+        <nav class="admin-nav-list">
+          <button type="button" class="admin-nav-btn active" data-view="overview">
+            <span class="admin-nav-btn-left">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+              Executive Overview
+            </span>
+          </button>
+
+          <button type="button" class="admin-nav-btn" data-view="reservations">
+            <span class="admin-nav-btn-left">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Reservations
+            </span>
+            <span class="admin-nav-count" id="nav-count-reservations">0</span>
+          </button>
+
+          <button type="button" class="admin-nav-btn" data-view="rooms">
+            <span class="admin-nav-btn-left">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
+              Suites &amp; Rates
+            </span>
+            <span class="admin-nav-count" id="nav-count-rooms">8</span>
+          </button>
+        </nav>
+
+        <div class="admin-nav-group-label">Hospitality &amp; Guests</div>
+        <nav class="admin-nav-list">
+          <button type="button" class="admin-nav-btn" data-view="dining">
+            <span class="admin-nav-btn-left">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+              Dining &amp; Experiences
+            </span>
+            <span class="admin-nav-count" id="nav-count-dining">0</span>
+          </button>
+
+          <button type="button" class="admin-nav-btn" data-view="inbox">
+            <span class="admin-nav-btn-left">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              Concierge Inbox
+            </span>
+            <span class="admin-nav-count alert" id="nav-count-inbox">0</span>
+          </button>
+
+          <button type="button" class="admin-nav-btn" data-view="settings">
+            <span class="admin-nav-btn-left">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              System &amp; Exports
+            </span>
+          </button>
+        </nav>
+
+        <div class="admin-nav-group-label">Administration</div>
+        <nav class="admin-nav-list">
+          <button type="button" class="admin-nav-btn" data-view="admins">
+            <span class="admin-nav-btn-left">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              Admin Team
+            </span>
+            <span class="admin-nav-count" id="nav-count-admins">3</span>
+          </button>
+
+          <button type="button" class="admin-nav-btn" data-view="profile">
+            <span class="admin-nav-btn-left">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              My Profile
+            </span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="admin-sidebar-footer">
+        <button type="button" class="admin-operator-card admin-operator-btn" id="sidebar-profile-trigger" title="Edit My Admin Profile">
+          <div class="admin-operator-avatar" id="sidebar-operator-avatar">ES</div>
+          <div class="admin-operator-meta">
+            <strong id="sidebar-operator-name">Sir Edward Sterling</strong>
+            <span id="sidebar-operator-role">General Manager</span>
+          </div>
+        </button>
+
+        <a href="index.html" class="btn btn-outline-gold btn-sm" style="width: 100%;">
+          View Guest Website
+        </a>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+          <button type="button" class="btn btn-outline-white btn-sm" id="lock-console-btn" style="opacity: 0.85;">
+            Lock
+          </button>
+          <button type="button" class="btn btn-outline-white btn-sm" id="admin-signout-btn" style="opacity: 0.85;">
+            Sign Out
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Admin Workspace -->
+    <main class="admin-main">
+
+      <!-- Sticky Top Bar -->
+      <header class="admin-topbar">
+        <div class="admin-topbar-left">
+          <button type="button" class="admin-mobile-menu-btn" id="admin-mobile-menu-btn" aria-label="Open admin menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="admin-page-heading">
+            <h1 id="topbar-view-title">Executive Overview</h1>
+            <p id="topbar-date-subtitle">Victoria Island Waterfront &bull; Live Client-Side Demo Store</p>
+          </div>
+        </div>
+
+        <div class="admin-topbar-actions">
+          <div class="admin-search-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="admin-global-search" class="admin-search-input" placeholder="Search ref, guest, suite...">
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="open-new-reservation-btn">
+            + New Reservation
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace Content -->
+      <div class="admin-content">
+
+        <!-- ================================================================
+             VIEW 1: EXECUTIVE OVERVIEW
+             ================================================================ -->
+        <section class="admin-view active" id="view-overview">
+
+          <!-- KPI Cards -->
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-card-header">
+                <span class="kpi-label">Confirmed Revenue</span>
+                <div class="kpi-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+              </div>
+              <div class="kpi-value" id="kpi-revenue">₦0</div>
+              <div class="kpi-sub">
+                <span class="kpi-trend-up" id="kpi-revenue-note">Active &amp; completed stays</span>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-card-header">
+                <span class="kpi-label">Active &amp; Upcoming Stays</span>
+                <div class="kpi-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+              </div>
+              <div class="kpi-value" id="kpi-active-stays">0</div>
+              <div class="kpi-sub" id="kpi-stays-breakdown">0 in-house &bull; 0 pending</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-card-header">
+                <span class="kpi-label">Property Occupancy</span>
+                <div class="kpi-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                </div>
+              </div>
+              <div class="kpi-value" id="kpi-occupancy">0%</div>
+              <div class="kpi-sub" id="kpi-occupancy-sub">Across 98 luxury keys</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-card-header">
+                <span class="kpi-label">Concierge Queue</span>
+                <div class="kpi-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </div>
+              </div>
+              <div class="kpi-value" id="kpi-concierge-queue">0</div>
+              <div class="kpi-sub" id="kpi-concierge-sub">Unread messages &amp; requests</div>
+            </article>
+          </div>
+
+          <!-- Split Overview Row -->
+          <div class="overview-split-grid">
+            <!-- Revenue by Suite Collection -->
+            <div class="admin-panel">
+              <div class="admin-panel-header">
+                <div class="admin-panel-title">
+                  <h3>Revenue by Suite Collection</h3>
+                  <p>Live distribution calculated from active, confirmed, and completed bookings</p>
+                </div>
+                <button type="button" class="btn btn-outline-forest btn-sm" data-jump-view="reservations">
+                  Manage Bookings
+                </button>
+              </div>
+              <div class="admin-panel-body">
+                <div class="collection-bars" id="overview-collection-bars">
+                  <!-- Rendered dynamically -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Operations Activity Feed -->
+            <div class="admin-panel">
+              <div class="admin-panel-header">
+                <div class="admin-panel-title">
+                  <h3>Operations Audit Feed</h3>
+                  <p>Recent updates from booking engine &amp; staff actions</p>
+                </div>
+              </div>
+              <div class="admin-panel-body">
+                <div class="activity-feed" id="overview-activity-feed">
+                  <!-- Rendered dynamically -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Reservations Table -->
+          <div class="admin-panel">
+            <div class="admin-panel-header">
+              <div class="admin-panel-title">
+                <h3>Arrivals, In-House &amp; Recent Reservations</h3>
+                <p>Quick-check VIP guests in or out and inspect reservation vouchers</p>
+              </div>
+              <button type="button" class="btn btn-outline-forest btn-sm" data-jump-view="reservations">
+                View All Reservations
+              </button>
+            </div>
+            <div class="table-scroll">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Reference</th>
+                    <th>Lead Guest</th>
+                    <th>Accommodation</th>
+                    <th>Stay Dates</th>
+                    <th>Total (₦)</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="overview-reservations-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ================================================================
+             VIEW 2: RESERVATIONS MANAGEMENT
+             ================================================================ -->
+        <section class="admin-view" id="view-reservations">
+          <div class="admin-panel">
+            <div class="admin-panel-header">
+              <div class="admin-panel-title">
+                <h3>Suite Reservations Ledger</h3>
+                <p>Synced with the public Reservation Engine (<code>booking.html</code>)</p>
+              </div>
+              <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+                <button type="button" class="btn btn-outline-forest btn-sm" id="export-reservations-csv-btn">
+                  Export CSV
+                </button>
+                <button type="button" class="btn btn-primary btn-sm" id="reservations-add-btn">
+                  + Create Booking
+                </button>
+              </div>
+            </div>
+
+            <div class="admin-filter-bar">
+              <div class="filter-pills" id="reservation-status-pills">
+                <button type="button" class="filter-pill-btn active" data-status="all">All</button>
+                <button type="button" class="filter-pill-btn" data-status="Confirmed">Confirmed</button>
+                <button type="button" class="filter-pill-btn" data-status="Checked-In">Checked-In</button>
+                <button type="button" class="filter-pill-btn" data-status="Pending">Pending</button>
+                <button type="button" class="filter-pill-btn" data-status="Checked-Out">Checked-Out</button>
+                <button type="button" class="filter-pill-btn" data-status="Cancelled">Cancelled</button>
+              </div>
+              <span class="badge badge-forest" id="reservations-count-label">0 Bookings</span>
+            </div>
+
+            <div class="table-scroll">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Ref Code</th>
+                    <th>Guest Profile</th>
+                    <th>Suite &amp; Occupancy</th>
+                    <th>Itinerary</th>
+                    <th>Total (₦)</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="reservations-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VIEW 3: SUITES, HOUSES, RATES & INVENTORY
+             ================================================================ -->
+        <section class="admin-view" id="view-rooms">
+          <div class="admin-panel">
+            <div class="admin-panel-header">
+              <div class="admin-panel-title">
+                <h3>Houses, Suites, Nightly Rates &amp; Availability</h3>
+                <p>Add new houses/suites, adjust prices, or edit property details. Updates persist and immediately sync to <code>index.html</code>, <code>rooms.html</code> &amp; <code>booking.html</code></p>
+              </div>
+              <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+                <button type="button" class="btn btn-outline-forest btn-sm" id="reset-rooms-btn">
+                  Restore Default Catalog
+                </button>
+                <button type="button" class="btn btn-primary btn-sm" id="open-add-room-btn">
+                  + Add New House / Suite
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="rooms-admin-grid" id="rooms-admin-grid">
+            <!-- Rendered dynamically from ROOMS_DATA + overrides + custom houses -->
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VIEW 4: DINING & EXPERIENCES
+             ================================================================ -->
+        <section class="admin-view" id="view-dining">
+
+          <!-- Dining Table Reservations -->
+          <div class="admin-panel">
+            <div class="admin-panel-header">
+              <div class="admin-panel-title">
+                <h3>Culinary Venues &amp; Table Reservations</h3>
+                <p>Synced with <code>dining.html</code> modal reservations across all 4 restaurants</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="open-new-dining-btn">
+                + Add Table Booking
+              </button>
+            </div>
+            <div class="table-scroll">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Guest</th>
+                    <th>Venue</th>
+                    <th>Date &amp; Seating</th>
+                    <th>Party</th>
+                    <th>Preferences</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="dining-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Experiences & Charters -->
+          <div class="admin-panel">
+            <div class="admin-panel-header">
+              <div class="admin-panel-title">
+                <h3>Curated Experiences, Spa &amp; Yacht Charters</h3>
+                <p>Synced with <code>experiences.html</code> concierge inquiry submissions</p>
+              </div>
+              <button type="button" class="btn btn-outline-forest btn-sm" id="open-new-exp-btn">
+                + Log Experience Request
+              </button>
+            </div>
+            <div class="table-scroll">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Guest</th>
+                    <th>Experience / Facility</th>
+                    <th>Preferred Date</th>
+                    <th>Guests</th>
+                    <th>Notes</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="experiences-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ================================================================
+             VIEW 5: CONCIERGE INBOX & GAZETTE SUBSCRIBERS
+             ================================================================ -->
+        <section class="admin-view" id="view-inbox">
+          <div class="inbox-layout">
+
+            <!-- Guest Inquiries -->
+            <div class="admin-panel">
+              <div class="admin-panel-header">
+                <div class="admin-panel-title">
+                  <h3>Guest &amp; VIP Concierge Messages</h3>
+                  <p>Synced with <code>contact.html</code> inquiry submissions</p>
+                </div>
+                <div class="filter-pills" id="inbox-filter-pills">
+                  <button type="button" class="filter-pill-btn active" data-inbox-status="all">All</button>
+                  <button type="button" class="filter-pill-btn" data-inbox-status="Unread">Unread</button>
+                  <button type="button" class="filter-pill-btn" data-inbox-status="Replied">Replied</button>
+                </div>
+              </div>
+              <div id="inbox-messages-list"></div>
+            </div>
+
+            <!-- Royal Haven Gazette Subscribers -->
+            <div class="admin-panel">
+              <div class="admin-panel-header">
+                <div class="admin-panel-title">
+                  <h3>Royal Haven Gazette</h3>
+                  <p>Newsletter subscribers (<span id="subscribers-count-text">0</span>)</p>
+                </div>
+                <button type="button" class="btn btn-outline-forest btn-sm" id="export-subscribers-btn">
+                  Export
+                </button>
+              </div>
+              <div class="admin-panel-body">
+                <form id="admin-add-subscriber-form" style="display: flex; gap: 0.5rem; margin-bottom: 1.25rem;">
+                  <input type="email" id="admin-subscriber-email" class="form-control" placeholder="Add VIP email address..." style="padding: 0.65rem 0.9rem;" required>
+                  <button type="submit" class="btn btn-primary btn-sm">Add</button>
+                </form>
+                <div id="subscribers-list" class="activity-feed"></div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VIEW 6: SYSTEM, DATA EXPORT & DEMO CONTROLS
+             ================================================================ -->
+        <section class="admin-view" id="view-settings">
+          <div class="grid-2">
+            <div class="admin-panel">
+              <div class="admin-panel-header">
+                <div class="admin-panel-title">
+                  <h3>Portfolio Demo Data &amp; Exports</h3>
+                  <p>All records are stored locally in browser <code>localStorage</code></p>
+                </div>
+              </div>
+              <div class="admin-panel-body" style="display: flex; flex-direction: column; gap: 1rem;">
+                <p style="font-size: 0.9rem;">
+                  This Executive Console integrates seamlessly with the guest-facing pages. Any suite reservation made on <code>booking.html</code>, table booking on <code>dining.html</code>, experience request on <code>experiences.html</code>, contact message on <code>contact.html</code>, or Gazette signup appears here automatically.
+                </p>
+                <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
+                  <button type="button" class="btn btn-secondary btn-sm" id="export-json-btn">
+                    Download Full JSON Snapshot
+                  </button>
+                  <button type="button" class="btn btn-outline-forest btn-sm" id="settings-export-csv-btn">
+                    Export Reservations CSV
+                  </button>
+                  <button type="button" class="btn btn-outline-gold btn-sm" id="reset-demo-data-btn">
+                    Reset All Demo Data
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-panel">
+              <div class="admin-panel-header">
+                <div class="admin-panel-title">
+                  <h3>Property Standards &amp; Tax Configuration</h3>
+                  <p>Active rates applied across Booking Engine &amp; Admin Walk-Ins</p>
+                </div>
+              </div>
+              <div class="admin-panel-body">
+                <div class="bill-rows-list" style="border-bottom: none; padding-bottom: 0;">
+                  <div class="bill-row-item">
+                    <span>Property Address</span>
+                    <strong>14 Royal Palm Way, Victoria Island, Lagos</strong>
+                  </div>
+                  <div class="bill-row-item">
+                    <span>Currency</span>
+                    <strong>Nigerian Naira (₦ / NGN)</strong>
+                  </div>
+                  <div class="bill-row-item">
+                    <span>Nigerian Value Added Tax</span>
+                    <strong>7.5%</strong>
+                  </div>
+                  <div class="bill-row-item">
+                    <span>Luxury Hospitality Fee</span>
+                    <strong>5.0%</strong>
+                  </div>
+                  <div class="bill-row-item">
+                    <span>Console Lock PIN</span>
+                    <code id="settings-console-pin-display">2026</code>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-panel" style="margin-top: 1.5rem;">
+            <div class="admin-panel-header">
+              <div class="admin-panel-title">
+                <h3>Email Receipt Delivery &amp; Mail Relay</h3>
+                <p>Configure an optional JSON mail webhook (e.g., Formspree, Resend proxy, or Make/Zapier) or dispatch via local mail client &amp; responsive HTML download</p>
+              </div>
+            </div>
+            <div class="admin-panel-body">
+              <form id="mail-config-form" class="form-row-3" style="align-items: end;">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label" for="mail-sender-name">Sender Display Name</label>
+                  <input type="text" id="mail-sender-name" class="form-control" placeholder="The Royal Haven Concierge">
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label" for="mail-reply-to">Reply-To Email</label>
+                  <input type="email" id="mail-reply-to" class="form-control" placeholder="reservations@theroyalhaven.com">
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label" for="mail-webhook-url">Optional Webhook Endpoint (POST JSON)</label>
+                  <input type="url" id="mail-webhook-url" class="form-control" placeholder="https://your-mailer.example/send">
+                </div>
+                <div style="grid-column: 1 / -1; display: flex; justify-content: flex-end; margin-top: 0.25rem;">
+                  <button type="submit" class="btn btn-primary btn-sm">Save Mail Settings</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VIEW 7: ADMIN TEAM & ACCESS MANAGEMENT
+             ================================================================ -->
+        <section class="admin-view" id="view-admins">
+          <div class="admin-panel">
+            <div class="admin-panel-header">
+              <div class="admin-panel-title">
+                <h3>Admin Team &amp; Gmail Access Control</h3>
+                <p>Promote staff or partners to admin using their Gmail/email address. Each newly created admin profile can sign in at <code>admin-login.html</code> and edit their own profile.</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="open-invite-admin-btn">
+                + Make Person an Admin
+              </button>
+            </div>
+
+            <div id="new-admin-credentials-banner" style="display: none; padding: 1.1rem 1.5rem; background: rgba(197, 164, 109, 0.14); border-bottom: 1px solid var(--color-gold);">
+              <!-- Populated when a new admin profile is created -->
+            </div>
+
+            <div class="table-scroll">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Administrator</th>
+                    <th>Login Email / Gmail</th>
+                    <th>Division &amp; Title</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admins-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VIEW 8: MY ADMIN PROFILE & CREDENTIALS
+             ================================================================ -->
+        <section class="admin-view" id="view-profile">
+          <div class="admin-panel">
+            <div class="admin-panel-body">
+              <div class="profile-hero-bar">
+                <div class="profile-hero-left">
+                  <div class="profile-hero-avatar" id="profile-hero-avatar">ES</div>
+                  <div>
+                    <span class="subheading" style="margin-bottom: 0.2rem;">Active Admin Account</span>
+                    <h2 id="profile-hero-name" style="margin: 0; font-size: 1.75rem; color: var(--color-primary);">Sir Edward Sterling</h2>
+                    <p id="profile-hero-meta" style="margin: 0.2rem 0 0 0; font-size: 0.85rem; color: var(--color-charcoal-muted);">admin@theroyalhaven.com &bull; General Manager</p>
+                  </div>
+                </div>
+                <span class="status-pill status-confirmed" id="profile-hero-status">Active</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <!-- Profile Info Form -->
+            <div class="admin-panel">
+              <div class="admin-panel-header">
+                <div class="admin-panel-title">
+                  <h3>Edit Profile Details</h3>
+                  <p>Update your display name, Gmail/email login, title, and contact details</p>
+                </div>
+              </div>
+              <div class="admin-panel-body">
+                <form id="my-profile-form">
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label class="form-label" for="prof-name">Full Name *</label>
+                      <input type="text" id="prof-name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="prof-email">Login Email / Gmail *</label>
+                      <input type="email" id="prof-email" class="form-control" required>
+                    </div>
+                  </div>
+
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label class="form-label" for="prof-role">Division</label>
+                      <select id="prof-role" class="form-control">
+                        <option value="executive">Executive</option>
+                        <option value="concierge">Concierge</option>
+                        <option value="reservations">Reservations</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="prof-title">Job Title *</label>
+                      <input type="text" id="prof-title" class="form-control" required>
+                    </div>
+                  </div>
+
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label class="form-label" for="prof-phone">Telephone</label>
+                      <input type="tel" id="prof-phone" class="form-control" placeholder="+234 800 000 0000">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="prof-location">Location / Desk</label>
+                      <input type="text" id="prof-location" class="form-control" placeholder="Victoria Island, Lagos">
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="prof-bio">Profile Bio / Notes</label>
+                    <textarea id="prof-bio" class="form-control" style="min-height: 85px;" placeholder="Responsibilities, shift schedule, or notes..."></textarea>
+                  </div>
+
+                  <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    Save Profile Changes
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Password & Security Form -->
+            <div class="admin-panel">
+              <div class="admin-panel-header">
+                <div class="admin-panel-title">
+                  <h3>Login Password &amp; Console Security</h3>
+                  <p>Change your login passcode or update your console lock PIN</p>
+                </div>
+              </div>
+              <div class="admin-panel-body" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <form id="my-password-form">
+                  <div class="form-group">
+                    <label class="form-label" for="prof-current-pass">Current Login Password *</label>
+                    <div class="input-icon-wrap">
+                      <input type="password" id="prof-current-pass" class="form-control" placeholder="Enter current password" required>
+                      <button type="button" class="password-toggle-btn toggle-pw-vis" data-target="prof-current-pass" aria-label="Show password">Show</button>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="prof-new-pass">New Login Password (min 6 chars) *</label>
+                    <div class="input-icon-wrap">
+                      <input type="password" id="prof-new-pass" class="form-control" placeholder="Enter new password" minlength="6" required>
+                      <button type="button" class="password-toggle-btn toggle-pw-vis" data-target="prof-new-pass" aria-label="Show password">Show</button>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="prof-confirm-pass">Confirm New Password *</label>
+                    <div class="input-icon-wrap">
+                      <input type="password" id="prof-confirm-pass" class="form-control" placeholder="Confirm new password" minlength="6" required>
+                      <button type="button" class="password-toggle-btn toggle-pw-vis" data-target="prof-confirm-pass" aria-label="Show password">Show</button>
+                    </div>
+                  </div>
+
+                  <button type="submit" class="btn btn-secondary" style="width: 100%;">
+                    Update Login Password
+                  </button>
+                </form>
+
+                <hr style="border: none; border-top: 1px solid var(--color-beige); margin: 0;">
+
+                <form id="console-pin-form">
+                  <div class="form-group">
+                    <label class="form-label" for="prof-console-pin">Console Lock Screen PIN</label>
+                    <div style="display: flex; gap: 0.65rem;">
+                      <input type="text" id="prof-console-pin" class="form-control" placeholder="e.g. 2026" minlength="4" required>
+                      <button type="submit" class="btn btn-outline-forest btn-sm" style="white-space: nowrap;">Update PIN</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 1: CREATE WALK-IN / VIP RESERVATION
+       ====================================================================== -->
+  <div class="admin-modal-backdrop" id="new-reservation-modal" aria-hidden="true">
+    <div class="admin-modal-card" role="dialog" aria-modal="true" aria-labelledby="new-res-modal-title">
+      <button type="button" class="admin-modal-close" data-close-modal="new-reservation-modal" aria-label="Close modal">&times;</button>
+      <span class="subheading">Concierge Reservation Desk</span>
+      <h3 id="new-res-modal-title" style="margin-bottom: 1.4rem;">Create Walk-In / VIP Reservation</h3>
+
+      <form id="admin-new-reservation-form">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="admin-res-guest">Lead Guest Full Name *</label>
+            <input type="text" id="admin-res-guest" class="form-control" placeholder="e.g. Chief Babatunde Lawson" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="admin-res-email">Email Address *</label>
+            <input type="email" id="admin-res-email" class="form-control" placeholder="guest@domain.com" required>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="admin-res-phone">Telephone *</label>
+            <input type="tel" id="admin-res-phone" class="form-control" placeholder="+234 800 000 0000" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="admin-res-status">Initial Status</label>
+            <select id="admin-res-status" class="form-control">
+              <option value="Confirmed">Confirmed</option>
+              <option value="Checked-In">Checked-In</option>
+              <option value="Pending">Pending</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="admin-res-room">Select Accommodation *</label>
+          <select id="admin-res-room" class="form-control" required></select>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="admin-res-checkin">Check-In Date *</label>
+            <input type="date" id="admin-res-checkin" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="admin-res-checkout">Check-Out Date *</label>
+            <input type="date" id="admin-res-checkout" class="form-control" required>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="admin-res-adults">Adults</label>
+            <select id="admin-res-adults" class="form-control">
+              <option value="1">1 Adult</option>
+              <option value="2" selected>2 Adults</option>
+              <option value="3">3 Adults</option>
+              <option value="4">4 Adults</option>
+              <option value="5">5 Adults</option>
+              <option value="6">6 Adults</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="admin-res-children">Children</label>
+            <select id="admin-res-children" class="form-control">
+              <option value="0" selected>0 Children</option>
+              <option value="1">1 Child</option>
+              <option value="2">2 Children</option>
+              <option value="3">3 Children</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Optional Luxury Enhancements</label>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem;">
+            <label class="featured-toggle-label" style="padding: 0.65rem; background: var(--color-ivory); border: 1px solid var(--color-beige); border-radius: var(--radius-sm);">
+              <input type="checkbox" class="admin-addon-cb" data-name="Chauffeured Airport Limousine (One-Way)" data-price="85000" data-pernight="false">
+              Chauffeur Transfer (+₦85k)
+            </label>
+            <label class="featured-toggle-label" style="padding: 0.65rem; background: var(--color-ivory); border: 1px solid var(--color-beige); border-radius: var(--radius-sm);">
+              <input type="checkbox" class="admin-addon-cb" data-name="Vintage Champagne & Caviar Welcome" data-price="120000" data-pernight="false">
+              Champagne &amp; Caviar (+₦120k)
+            </label>
+            <label class="featured-toggle-label" style="padding: 0.65rem; background: var(--color-ivory); border: 1px solid var(--color-beige); border-radius: var(--radius-sm);">
+              <input type="checkbox" class="admin-addon-cb" data-name="Daily Artisanal Gourmet Breakfast" data-price="45000" data-pernight="true">
+              Gourmet Breakfast (+₦45k/nt)
+            </label>
+            <label class="featured-toggle-label" style="padding: 0.65rem; background: var(--color-ivory); border: 1px solid var(--color-beige); border-radius: var(--radius-sm);">
+              <input type="checkbox" class="admin-addon-cb" data-name="Haven Lotus Spa Couple's Treatment" data-price="150000" data-pernight="false">
+              Lotus Spa Ritual (+₦150k)
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="admin-res-notes">Concierge / Special Notes</label>
+          <textarea id="admin-res-notes" class="form-control" style="min-height: 75px;" placeholder="VIP arrival preferences, allergies, airport flight number..."></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.2rem; background-color: var(--color-ivory); border: 1px solid var(--color-gold); border-radius: var(--radius-sm); margin-bottom: 1.4rem;">
+          <div>
+            <span class="table-sub-text">Estimated Stay Total (incl. 7.5% VAT &amp; 5% Fee)</span>
+            <strong id="admin-res-preview-nights" style="font-size: 0.85rem; color: var(--color-primary);">3 Nights</strong>
+          </div>
+          <div style="font-family: var(--font-serif); font-size: 1.7rem; font-weight: 700; color: var(--color-primary);" id="admin-res-preview-total">₦0</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          Confirm &amp; Add to Reservations Ledger
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 2: INSPECT & PRINT RESERVATION VOUCHER
+       ====================================================================== -->
+  <div class="voucher-modal" id="admin-voucher-modal" aria-hidden="true">
+    <div class="voucher-card" role="dialog" aria-modal="true" aria-labelledby="admin-voucher-heading" id="admin-voucher-body">
+      <!-- Populated dynamically -->
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 3: CONCIERGE MESSAGE REPLY / DETAIL
+       ====================================================================== -->
+  <div class="admin-modal-backdrop" id="inbox-detail-modal" aria-hidden="true">
+    <div class="admin-modal-card" role="dialog" aria-modal="true" aria-labelledby="inbox-modal-title">
+      <button type="button" class="admin-modal-close" data-close-modal="inbox-detail-modal" aria-label="Close modal">&times;</button>
+      <span class="subheading">Concierge Correspondence</span>
+      <h3 id="inbox-modal-title" style="margin-bottom: 1rem;">Guest Inquiry Details</h3>
+      <div id="inbox-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 4: ADD DINING OR EXPERIENCE ENTRY
+       ====================================================================== -->
+  <div class="admin-modal-backdrop" id="dining-exp-modal" aria-hidden="true">
+    <div class="admin-modal-card" role="dialog" aria-modal="true" aria-labelledby="dining-exp-modal-title">
+      <button type="button" class="admin-modal-close" data-close-modal="dining-exp-modal" aria-label="Close modal">&times;</button>
+      <span class="subheading" id="dining-exp-modal-kicker">Hospitality Desk</span>
+      <h3 id="dining-exp-modal-title" style="margin-bottom: 1.25rem;">Add Booking</h3>
+      <form id="dining-exp-form">
+        <input type="hidden" id="de-mode" value="dining">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="de-guest">Guest Name *</label>
+            <input type="text" id="de-guest" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="de-target">Venue / Experience *</label>
+            <select id="de-target" class="form-control" required></select>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="de-date">Date *</label>
+            <input type="date" id="de-date" class="form-control" required>
+          </div>
+          <div class="form-group" id="de-time-group">
+            <label class="form-label" for="de-time">Seating Time</label>
+            <input type="text" id="de-time" class="form-control" value="7:30 PM">
+          </div>
+          <div class="form-group" id="de-email-group" style="display: none;">
+            <label class="form-label" for="de-email">Guest Email</label>
+            <input type="email" id="de-email" class="form-control" placeholder="guest@domain.com">
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="de-guests">Party Size</label>
+            <input type="number" id="de-guests" class="form-control" min="1" max="200" value="2">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="de-status">Status</label>
+            <select id="de-status" class="form-control">
+              <option value="Confirmed">Confirmed</option>
+              <option value="Pending">Pending</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="de-notes">Concierge Notes</label>
+          <textarea id="de-notes" class="form-control" style="min-height: 75px;" placeholder="Dietary notes, table preference, charter requests..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Save Entry</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 5: ADD OR EDIT HOUSE / SUITE
+       ====================================================================== -->
+  <div class="admin-modal-backdrop" id="room-editor-modal" aria-hidden="true">
+    <div class="admin-modal-card" role="dialog" aria-modal="true" aria-labelledby="room-editor-title">
+      <button type="button" class="admin-modal-close" data-close-modal="room-editor-modal" aria-label="Close modal">&times;</button>
+      <span class="subheading" id="room-editor-kicker">Property Catalog</span>
+      <h3 id="room-editor-title" style="margin-bottom: 1.25rem;">Add New House / Suite</h3>
+
+      <form id="room-editor-form">
+        <input type="hidden" id="rm-edit-id" value="">
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="rm-name">House / Suite Name *</label>
+            <input type="text" id="rm-name" class="form-control" placeholder="e.g. Victoria Waterfront Villa" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="rm-category">Collection / Category *</label>
+            <select id="rm-category" class="form-control" required>
+              <option value="villa">Private Villas &amp; Houses</option>
+              <option value="residence">Family &amp; Residences</option>
+              <option value="penthouse">Signature Royal Collection</option>
+              <option value="suite">Executive Suites</option>
+              <option value="deluxe">Deluxe Collection</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-3">
+          <div class="form-group">
+            <label class="form-label" for="rm-price">Nightly Price (₦) *</label>
+            <input type="number" id="rm-price" class="form-control" min="10000" step="5000" placeholder="650000" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="rm-units">Available Units / Keys *</label>
+            <input type="number" id="rm-units" class="form-control" min="1" max="100" value="2" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="rm-capacity">Max Guests *</label>
+            <input type="number" id="rm-capacity" class="form-control" min="1" max="20" value="4" required>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="rm-bed">Bed Configuration</label>
+            <input type="text" id="rm-bed" class="form-control" placeholder="e.g. 2 King Beds">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="rm-size">Area / Size</label>
+            <input type="text" id="rm-size" class="form-control" placeholder="e.g. 190 m² / 2,045 sq ft">
+          </div>
+        </div>
+
+        <div class="form-row-3">
+          <div class="form-group">
+            <label class="form-label" for="rm-view">View</label>
+            <input type="text" id="rm-view" class="form-control" placeholder="e.g. Ocean &amp; Lagoon">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="rm-floor">Floor / Wing</label>
+            <input type="text" id="rm-floor" class="form-control" placeholder="e.g. Private Waterfront">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="rm-status">Status</label>
+            <select id="rm-status" class="form-control">
+              <option value="Available">Available</option>
+              <option value="Limited">Limited</option>
+              <option value="Maintenance">Maintenance</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="rm-image">Primary Image URL</label>
+          <div style="display: flex; gap: 0.65rem; align-items: center;">
+            <input type="url" id="rm-image" class="form-control" placeholder="https://images.unsplash.com/...">
+            <button type="button" class="btn btn-outline-forest btn-sm" id="rm-sample-img-btn" style="white-space: nowrap;">Use Luxury Preset</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="rm-short-desc">Short Summary *</label>
+          <textarea id="rm-short-desc" class="form-control" style="min-height: 65px;" placeholder="Concise editorial highlight shown on listing cards..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="rm-long-desc">Full Description</label>
+          <textarea id="rm-long-desc" class="form-control" style="min-height: 80px;" placeholder="Detailed suite/house story shown on the details page..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="rm-amenities">Amenities (comma or line separated)</label>
+          <textarea id="rm-amenities" class="form-control" style="min-height: 60px;" placeholder="Private Plunge Pool, 24/7 Butler, Ocean Terrace, High-Speed Wi-Fi 6"></textarea>
+        </div>
+
+        <div class="form-group" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+          <label class="featured-toggle-label">
+            <input type="checkbox" id="rm-featured">
+            Feature this House / Suite on Homepage
+          </label>
+        </div>
+
+        <div style="display: flex; gap: 0.75rem; justify-content: flex-end; flex-wrap: wrap;">
+          <button type="button" class="btn btn-outline-gold btn-sm" id="rm-delete-btn" style="display: none; margin-right: auto; border-color: var(--color-error); color: var(--color-error);">
+            Delete Property
+          </button>
+          <button type="button" class="btn btn-outline-forest btn-sm" data-close-modal="room-editor-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="rm-submit-btn">Save Property</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 6: INVITE / EDIT ADMIN ACCOUNT
+       ====================================================================== -->
+  <div class="admin-modal-backdrop" id="admin-user-modal" aria-hidden="true">
+    <div class="admin-modal-card" role="dialog" aria-modal="true" aria-labelledby="admin-user-modal-title">
+      <button type="button" class="admin-modal-close" data-close-modal="admin-user-modal" aria-label="Close modal">&times;</button>
+      <span class="subheading" id="admin-user-modal-kicker">Administrator Access</span>
+      <h3 id="admin-user-modal-title" style="margin-bottom: 1.25rem;">Make Another Person an Admin</h3>
+
+      <form id="admin-user-form">
+        <input type="hidden" id="adm-edit-id" value="">
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="adm-name">Full Name *</label>
+            <input type="text" id="adm-name" class="form-control" placeholder="e.g. Chidinma Okafor" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="adm-email">Gmail / Email Address *</label>
+            <input type="email" id="adm-email" class="form-control" placeholder="person@gmail.com" required>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="adm-role">Admin Division</label>
+            <select id="adm-role" class="form-control">
+              <option value="executive">Executive</option>
+              <option value="concierge">Concierge</option>
+              <option value="reservations">Reservations</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="adm-title">Profile Title *</label>
+            <input type="text" id="adm-title" class="form-control" placeholder="e.g. Property &amp; Rates Admin" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="adm-passcode" id="adm-passcode-label">Login Password (min 6 chars) *</label>
+          <div style="display: flex; gap: 0.55rem; align-items: center;">
+            <div class="input-icon-wrap" style="flex: 1;">
+              <input type="text" id="adm-passcode" class="form-control" placeholder="Create login password for this admin" autocomplete="new-password">
+            </div>
+            <button type="button" class="btn btn-outline-forest btn-sm" id="adm-gen-pass-btn" style="white-space: nowrap;">Generate</button>
+          </div>
+          <span class="table-sub-text" id="adm-passcode-hint" style="margin-top: 0.25rem;">The new admin can sign in with their Gmail and this password, then edit their own profile and password.</span>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="adm-phone">Telephone (Optional)</label>
+            <input type="tel" id="adm-phone" class="form-control" placeholder="+234 800 000 0000">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="adm-status">Account Status</label>
+            <select id="adm-status" class="form-control">
+              <option value="Active">Active</option>
+              <option value="Suspended">Suspended</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="adm-bio">Profile Bio / Notes</label>
+          <textarea id="adm-bio" class="form-control" style="min-height: 65px;" placeholder="Role responsibilities or welcome note..."></textarea>
+        </div>
+
+        <div style="display: flex; gap: 0.75rem; justify-content: flex-end;">
+          <button type="button" class="btn btn-outline-forest btn-sm" data-close-modal="admin-user-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="adm-submit-btn">Create Admin Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       OPTIONAL DEMO LOCK SCREEN OVERLAY
+       ====================================================================== -->
+  <div class="admin-lock-screen" id="admin-lock-screen" aria-hidden="true">
+    <div class="admin-lock-card">
+      <div class="voucher-badge-icon" style="margin-bottom: 1rem;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#173B32" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <span class="subheading centered">Executive Security</span>
+      <h2 style="font-size: 1.9rem; margin: 0.4rem 0 0.6rem 0;">Console Locked</h2>
+      <p style="font-size: 0.88rem; margin-bottom: 1.4rem;">
+        Enter the demonstration staff passcode (<code>2026</code>) to resume operations at The Royal Haven.
+      </p>
+      <form id="admin-unlock-form">
+        <div class="form-group" style="text-align: left;">
+          <label class="form-label" for="admin-pin-input">Executive Passcode</label>
+          <input type="password" id="admin-pin-input" class="form-control" placeholder="Enter 2026" autocomplete="off" required>
+          <span class="form-error-msg">Invalid passcode. Use demo code 2026.</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 0.65rem;">
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Unlock Console</button>
+          <button type="button" class="btn btn-outline-forest btn-sm" id="quick-demo-unlock-btn" style="width: 100%;">
+            One-Click Demo Unlock
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/rooms.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

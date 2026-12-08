@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visual Gallery | The Royal Haven Luxury Hotel</title>
+  <meta name="description" content="Explore our visual anthology showcasing architecture, presidential suites, fine dining, infinity pools, and serene spa sanctuaries at The Royal Haven.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="favicon.svg">
+  <meta name="theme-color" content="#173B32">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <span class="top-bar-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>14 Royal Palm Way, Victoria Island Waterfront, Lagos</span>
+        <span class="top-bar-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+234 (0) 1 892 4000</span>
+      </div>
+      <div class="top-bar-right">
+        <span class="badge-demo">Portfolio Showcase — Frontend Demo</span>
+        <a href="admin-login.html" class="top-bar-link"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Admin Portal</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="The Royal Haven Home"><span class="logo-main">THE ROYAL HAVEN</span><span class="logo-sub">Hotel &amp; Residences</span></a>
+      <nav class="main-nav" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="rooms.html" class="nav-link">Rooms &amp; Suites</a>
+        <a href="dining.html" class="nav-link">Dining</a>
+        <a href="experiences.html" class="nav-link">Experiences</a>
+        <a href="gallery.html" class="nav-link active">Gallery</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="header-cta-wrap">
+        <a href="booking.html" class="btn btn-primary btn-sm">Reserve Your Stay</a>
+        <button class="mobile-nav-toggle" aria-label="Toggle mobile menu" type="button"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav-overlay"></div>
+  <aside class="mobile-nav-drawer" aria-label="Mobile Navigation">
+    <div class="mobile-nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="rooms.html" class="nav-link">Rooms &amp; Suites</a>
+      <a href="dining.html" class="nav-link">Dining</a>
+      <a href="experiences.html" class="nav-link">Experiences</a>
+      <a href="gallery.html" class="nav-link active">Gallery</a>
+      <a href="about.html" class="nav-link">About Us</a>
+      <a href="contact.html" class="nav-link">Contact &amp; Location</a>
+      <a href="admin-login.html" class="nav-link">Admin Portal Login</a>
+    </div>
+    <div class="mobile-drawer-footer"><a href="booking.html" class="btn btn-primary" style="width: 100%;">Book a Stay</a></div>
+  </aside>
+
+  <section class="page-banner">
+    <div class="page-banner-bg"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1920&q=80" alt="Visual Gallery Banner"></div>
+    <div class="page-banner-overlay"></div>
+    <div class="container page-banner-content">
+      <div class="breadcrumbs"><a href="index.html">Home</a><span>/</span><span class="current">Visual Gallery</span></div>
+      <h1>Visual Anthology</h1>
+      <p>A curated visual journey through our architectural spaces, sumptuous suites, culinary masterpieces, and serene waterfront grounds.</p>
+    </div>
+  </section>
+
+  <section class="section bg-ivory">
+    <div class="container">
+      <div class="gallery-filter-tabs">
+        <button type="button" class="gallery-filter-btn active" data-filter="all">All Photographs (12)</button>
+        <button type="button" class="gallery-filter-btn" data-filter="rooms">Rooms</button>
+        <button type="button" class="gallery-filter-btn" data-filter="suites">Suites</button>
+        <button type="button" class="gallery-filter-btn" data-filter="dining">Dining</button>
+        <button type="button" class="gallery-filter-btn" data-filter="pool">Pool</button>
+        <button type="button" class="gallery-filter-btn" data-filter="spa">Spa</button>
+        <button type="button" class="gallery-filter-btn" data-filter="architecture">Architecture</button>
+      </div>
+
+      <div class="gallery-grid" id="main-gallery-grid">
+        <div class="gallery-item" data-category="architecture" data-title="Waterfront Architecture at Twilight" data-full="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1600&q=85">
+          <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80" alt="Waterfront Architecture" loading="lazy">
+          <div class="gallery-overlay"><span class="gallery-category-tag">Architecture</span><h4 class="gallery-caption">Waterfront Architecture at Twilight</h4></div>
+        </div>
+        <div class="gallery-item" data-category="rooms" data-title="Deluxe King Sanctuary" data-full="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1600&q=85">
+          <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=80" alt="Deluxe King Sanctuary" loading="lazy">
+          <div class="gallery-overlay"><span class="gallery-category-tag">Rooms</span><h4 class="gallery-caption">Deluxe King Sanctuary</h4></div>
+        </div>
+        <div class="gallery-item" data-category="suites" data-title="Presidential Suite Grand Salon" data-full="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1600&q=85">
+          <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=800&q=80" alt="Presidential Suite" loading="lazy">
+          <div class="gallery-overlay"><span class="gallery-category-tag">Suites</span><h4 class="gallery-caption">Presidential Suite Grand Salon</h4></div>
+        </div>
+        <div class="gallery-item" data-category="dining" data-title="The Grand Pavilion Fine Dining" data-full="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=1600&q=85">
+          <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=800&q=80" alt="The Grand Pavilion" loading="lazy">
+          <div class="gallery-overlay"><span class="gallery-category-tag">Dining</span><h4 class="gallery-caption">The Grand Pavilion Fine Dining</h4></div>
+        </div>
+        <div class="gallery-item" data-category="pool" data-title="Horizon Infinity Edge Pool" data-full="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1600&q=85">
+          <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=800&q=80" alt="Horizon Infinity Pool" loading="lazy">
+          <div class="gallery-overlay"><span class="gallery-category-tag">Pool</span><h4 class="gallery-caption">Horizon Infinity Edge Pool</h4></div>
+        </div>
+        <div class="gallery-item" data-category="spa" data-title="Haven Lotus Spa &amp; Hydrotherapy" data-full="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1600&q=85">
+          <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80" alt="Haven Lotus Spa" loading="lazy">
+          <div class="gallery-overlay"><span class="gallery-category-tag">Spa</span><h4 class="gallery-caption">Haven Lotus Spa &amp; Hydrotherapy</h4></div>
+        </div>
+        <div class="gallery-item" data-category="architecture" data-title="Grand Hotel Lobby Colonnade" data-full="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=85">
+          <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80" alt="Lobby Colonnade" loading="lazy">
+          <div class="gallery-overlay"><span class="gallery-category-tag">Architecture</span><h4 class="gallery-caption">Grand Hotel Lobby Colonnade</h4></div>
+        </div>
+        <div class="gallery-item" data-category="rooms" data-title="Ocean View Private Loggia" data-full="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1600&q=85">
+          <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=800&q=80" alt="Ocean View Loggia" loading="lazy">
+          <div class="gallery-overlay"><span class="gallery-category-tag">Rooms</span><h4 class="gallery-caption">Ocean View Private Loggia</h4></div>
+        </div>
+        <div class="gallery-item" data-category="suites" data-title="Executive Living Salon" data-full="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1600&q=85">
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="Executive Living Salon" loading="lazy">
+          <div class="gallery-overlay"><span class="gallery-category-tag">Suites</span><h4 class="gallery-caption">Executive Living Salon</h4></div>
+        </div>
+        <div class="gallery-item" data-category="dining" data-title="Celestia Rooftop Mixology at Sunset" data-full="https://images.unsplash.com/photo-1578474846511-04ba529f0b88?auto=format&fit=crop&w=1600&q=85">
+          <img src="https://images.unsplash.com/photo-1578474846511-04ba529f0b88?auto=format&fit=crop&w=800&q=80" alt="Celestia Rooftop" loading="lazy">
+          <div class="gallery-overlay"><span class="gallery-category-tag">Dining</span><h4 class="gallery-caption">Celestia Rooftop Mixology at Sunset</h4></div>
+        </div>
+        <div class="gallery-item" data-category="pool" data-title="Sunken Poolside Daybeds &amp; Palms" data-full="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1600&q=85">
+          <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80" alt="Poolside Daybeds" loading="lazy">
+          <div class="gallery-overlay"><span class="gallery-category-tag">Pool</span><h4 class="gallery-caption">Sunken Poolside Daybeds &amp; Palms</h4></div>
+        </div>
+        <div class="gallery-item" data-category="spa" data-title="Couples' Aromatherapy Sanctuary" data-full="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1600&q=85">
+          <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80" alt="Aromatherapy Sanctuary" loading="lazy">
+          <div class="gallery-overlay"><span class="gallery-category-tag">Spa</span><h4 class="gallery-caption">Couples' Aromatherapy Sanctuary</h4></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top-grid">
+        <div>
+          <a href="index.html" class="brand-logo" style="margin-bottom: 1.2rem;"><span class="logo-main" style="color: var(--color-gold-light);">THE ROYAL HAVEN</span><span class="logo-sub">Hotel &amp; Residences</span></a>
+          <p class="footer-desc">An iconic five-star sanctuary where architectural grandeur meets tranquil seclusion along the prestigious Victoria Island waterfront.</p>
+          <span class="badge-demo">Frontend Portfolio Showcase</span>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Navigation</h4>
+          <ul class="footer-links-list">
+            <li><a href="index.html">Home Overview</a></li>
+            <li><a href="rooms.html">Rooms &amp; Suites</a></li>
+            <li><a href="dining.html">Restaurants &amp; Dining</a></li>
+            <li><a href="experiences.html">Hotel Experiences</a></li>
+            <li><a href="gallery.html">Visual Gallery</a></li>
+            <li><a href="about.html">About The Haven</a></li>
+            <li><a href="contact.html">Contact &amp; Inquiries</a></li>
+            <li><a href="admin-login.html">Admin Dashboard Login</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Accommodations</h4>
+          <ul class="footer-links-list">
+            <li><a href="room-details.html?id=deluxe-king">Deluxe King Room</a></li>
+            <li><a href="room-details.html?id=executive-suite">Executive Suite</a></li>
+            <li><a href="room-details.html?id=presidential-suite">Presidential Suite</a></li>
+            <li><a href="room-details.html?id=ocean-view-room">Ocean View Room</a></li>
+            <li><a href="room-details.html?id=royal-penthouse">Royal Penthouse</a></li>
+            <li><a href="room-details.html?id=honeymoon-suite">Honeymoon Suite</a></li>
+            <li><a href="booking.html">Instant Reservation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Direct Inquiries</h4>
+          <div class="footer-contact-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>14 Royal Palm Way, Victoria Island Waterfront, Lagos, Nigeria</span></div>
+          <div class="footer-contact-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>+234 (0) 1 892 4000</span></div>
+          <div class="footer-contact-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>reservations@theroyalhaven.com</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom-bar">
+        <div>&copy; 2026 THE ROYAL HAVEN HOTEL &amp; RESIDENCES. ALL RIGHTS RESERVED.</div>
+        <div class="footer-demo-notice">Demonstration Website &bull; Designed for Luxury Web Development Portfolio</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
